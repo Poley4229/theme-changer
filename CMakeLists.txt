@@ -21,6 +21,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
+# Note that when changing version changes must be made in the control file of the deb build, version.h and the CMakeLists.txt
 project(theme-changer, VERSION 1.0.0)
 
 set(CMAKE_CXX_STANDARD 17)
