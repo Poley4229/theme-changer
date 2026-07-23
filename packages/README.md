@@ -1,6 +1,6 @@
 To build the a .deb file:
 
-Place compiled program into "deb/theme-changer-amd64-Linux/usr/bin/".
+Place compiled program into "deb/theme-changer-amd64-linux/usr/bin/".
 
 Run "dpkg-deb --build theme-changer-amd64-linux" to build.
 
