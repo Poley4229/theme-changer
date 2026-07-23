@@ -1,0 +1,7 @@
+Package: theme-changer
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Poley4229 (GitHub)
+Description: Makes changing config files to swap theme(or anything) much easier.
