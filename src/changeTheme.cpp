@@ -21,6 +21,11 @@
  */
 
 #include "changeTheme.h"
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
 string currentSection(const vector<Section>* sections, int lineNumber) {
 	for (const auto& section : *sections) {
@@ -45,35 +50,39 @@ void uncommentLine(string* line, string commentStr) {
 }
 
 bool changeThemeOnPath(string path, string sectionName) {
-	path = expandUserPath(path);
+	path = std::filesystem::path(path).string();
 	string swapFilePath = path + ".swp";
-	if (debug) cout << "Reading from path: " << path << "\n";
-	ifstream stream(path);
+	if (debug) std::cout << "Reading from path: " << path << "\n";
+	std::ifstream stream(path);
 	if (!stream.is_open()) {
-		cout << "Failed to open file at: " << path << "\n";
+		std::cout << "Failed to open file at: " << path << "\n";
 		return false;
 	}
-	if (debug) cout << "Writing to swp file " << swapFilePath << "\n";
-	ofstream outStream(swapFilePath);
+	if (debug) std::cout << "Writing to swp file " << swapFilePath << "\n";
+	std::ofstream outStream(swapFilePath);
 	if (!outStream.is_open()) {
-		cout << "Failed to open swap file at " << swapFilePath << "\n";
+		std::cout << "Failed to open swap file at " << swapFilePath << "\n";
 		return false;
 	}
 
 	std::ostringstream buffer;
 	buffer << stream.rdbuf();
 	string text = buffer.str();
-	stringstream textStream(text);
+	std::stringstream textStream(text);
 	stream.close();
 	Collection collection = parse(text);
 	// Collect vars needed
 	string commentStr = "#";
-	if (collection.vars.count("commentString") > 0) commentStr = collection.vars["commentString"];
+	if (collection.vars.count("commentString") > 0)
+		commentStr = collection.vars["commentString"];
 
 	if (debug) {
 		for (int i = 0; i < collection.sections.size(); i++) {
-			string message = collection.sections[i].name == sectionName ? "Uncommenting lines: " : "Commenting lines: ";
-			cout << message << collection.sections[i].startLine << " : " << collection.sections[i].endLine << "\n";
+			string message = collection.sections[i].name == sectionName
+								 ? "Uncommenting lines: "
+								 : "Commenting lines: ";
+			std::cout << message << collection.sections[i].startLine << " : "
+					  << collection.sections[i].endLine << "\n";
 		}
 	}
 
@@ -84,7 +93,8 @@ bool changeThemeOnPath(string path, string sectionName) {
 	while (getline(textStream, line)) {
 		lineNumber++;
 
-		string currentSectionName = currentSection(&collection.sections, lineNumber);
+		string currentSectionName =
+			currentSection(&collection.sections, lineNumber);
 		if (currentSectionName == "") {
 			outStream << line << "\n";
 			continue;
@@ -102,11 +112,11 @@ bool changeThemeOnPath(string path, string sectionName) {
 
 	outStream.close();
 	if (remove(path.c_str()) != 0) {
-		cout << "Failed to remove original file\n";
+		std::cout << "Failed to remove original file\n";
 		return false;
 	}
 	if (rename(swapFilePath.c_str(), path.c_str()) != 0) {
-		cout << "Failed to rename swp file\n";
+		std::cout << "Failed to rename swp file\n";
 		return false;
 	}
 

@@ -22,12 +22,10 @@
 
 #pragma once
 
-#include "expandUserPath.h"
-#include <fstream>
-#include <iostream>
 #include <string>
 #include <vector>
 
-using namespace std;
+using std::string;
+using std::vector;
 
 bool getConfigPaths(vector<string>* paths, string customConfigPath);

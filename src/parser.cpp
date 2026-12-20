@@ -21,6 +21,9 @@
  */
 
 #include "parser.h"
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
 // Converts a string from another lang to a parsable version
 string extractCommand(string text) {
@@ -108,7 +111,8 @@ Collection parse(string text) {
 		if (name == "section") {
 			sectionStart = lineNumber;
 			if (value == "") {
-				cout << "Section on line " << lineNumber << " has no name\n";
+				std::cout << "Section on line " << lineNumber
+						  << " has no name\n";
 				continue;
 			}
 			sectionName = value;

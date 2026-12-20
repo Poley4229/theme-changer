@@ -21,25 +21,66 @@
  */
 
 #include "config.h"
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <pwd.h>
+#include <stdexcept>
 
 // If customConfigPath is empty the assume default
 bool getConfigPaths(vector<string>* paths, string customConfigPath) {
-	string configPath = "~/.config/theme-changer/config";
-	if (customConfigPath != "") configPath = customConfigPath;
-	configPath = expandUserPath(configPath);
+	std::filesystem::path configPath;
 
-	ifstream stream(configPath);
+	if (!customConfigPath.empty()) {
+		configPath = customConfigPath;
+	}
+	else {
+		// Get user runnnig sudo
+		const char* sudoUser = std::getenv("SUDO_USER");
+
+		string homeDir;
+
+		if (sudoUser != nullptr) {
+			struct passwd* pw = getpwnam(sudoUser);
+
+			if (pw != nullptr) {
+				homeDir = pw->pw_dir;
+			}
+		}
+
+		// Fall back to the current user's home directory
+		if (homeDir.empty()) {
+			const char* home = std::getenv("HOME");
+
+			if (home != nullptr) {
+				homeDir = home;
+			}
+		}
+
+		if (homeDir.empty()) {
+			std::cout << "Failed to get home directory\n";
+			return false;
+		}
+
+		configPath =
+			std::filesystem::path(homeDir) / ".config/theme-changer/config";
+	}
+
+	std::ifstream stream(configPath);
 
 	if (!stream.is_open()) {
-		cout << "Failed to open config file at path: " << configPath << "\nUse --path to set a file to edit or create a file at " << configPath << "\n";
+		std::cout << "Failed to open config file at path: " << configPath
+				  << "\nUse --path to set a file to edit or create a file at "
+				  << configPath << "\n";
 		return false;
 	}
 
 	string line;
+
 	while (getline(stream, line)) {
 		paths->push_back(line);
 	}
 
-	stream.close();
 	return true;
 }

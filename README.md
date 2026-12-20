@@ -29,7 +29,7 @@ With this Polybar config:
 	# @@end@@
 You can run this command:
 
-	theme-changer blue --file ~/.config/polybar/config.ini
+	theme-changer blue --path ~/.config/polybar/config.ini
 And it will comment out the "candy" section and uncomment the blue (already uncommented in this example)
 
 Giving you this:
@@ -55,7 +55,7 @@ Everything inside of any section but the "blue" is commented out.
 
 You can then run this command:
 
-	theme-changer candy --file ~/.config/polybar/config.ini
+	theme-changer candy --path ~/.config/polybar/config.ini
 Giving you this:
 
 	# @@section=candy@@

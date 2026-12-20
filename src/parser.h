@@ -22,14 +22,13 @@
 
 #pragma once
 
-#include <fstream>
-#include <iostream>
 #include <map>
-#include <sstream>
 #include <string>
 #include <vector>
 
-using namespace std;
+using std::map;
+using std::string;
+using std::vector;
 
 struct Section {
 	string name;
