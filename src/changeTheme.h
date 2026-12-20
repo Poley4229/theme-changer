@@ -22,18 +22,13 @@
 
 #pragma once
 
-#include "expandUserPath.h"
 #include "globals.h"
 #include "parser.h"
-#include <cstdio>
-#include <filesystem>
-#include <fstream>
-#include <iostream>
-#include <sstream>
 #include <string>
 #include <vector>
 
-using namespace std;
+using std::string;
+using std::vector;
 
 bool changeThemeOnPath(string path, string sectionName);
 bool changeThemesOnPaths(vector<string> paths, string sectionName);
