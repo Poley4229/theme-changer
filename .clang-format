@@ -9,7 +9,7 @@ IndentWidth: 4
 ContinuationIndentWidth: 4
 
 # Line length
-ColumnLimit: 0
+ColumnLimit: 80
 
 # Braces
 #BreakBeforeBraces: Attach
@@ -41,7 +41,8 @@ SpacesInParentheses: false
 SpacesInSquareBrackets: false
 
 # Operators
-BreakBeforeBinaryOperators: None
+#BreakBeforeBinaryOperators: None
+BreakBeforeBinaryOperators: NonAssignment
 
 # Functions
 BinPackParameters: true
@@ -64,6 +65,9 @@ AlignTrailingComments: false
 SortIncludes: CaseSensitive
 IncludeBlocks: Preserve
 
+# Case
+AllowShortCaseLabelsOnASingleLine: true
+
 IncludeCategories:
   - Regex: '^".*\.hpp"$'
     Priority: 1
@@ -77,5 +81,4 @@ IncludeCategories:
 # Comments
 ReflowComments: true
 
-# Modern C++
-Standard: c++20
+Standard: c++17

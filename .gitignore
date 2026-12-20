@@ -1,1 +1,4 @@
 build
+*.deb
+*.tar.gz
+compile_commands.json

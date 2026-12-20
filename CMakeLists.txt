@@ -21,9 +21,28 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(theme-changer, VERSION 1.0.0)
+# Note that when changing version changes must be made in the control file of the deb build, version.h and the CMakeLists.txt
+project(theme-changer, VERSION 1.0.1)
 
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(FetchContent)
+
+FetchContent_Declare(
+    cxxopts
+    GIT_REPOSITORY https://github.com/jarro2783/cxxopts.git
+    GIT_TAG        v3.3.1
+    GIT_SHALLOW    TRUE
+)
+
+set(CXXOPTS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CXXOPTS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(CXXOPTS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(cxxopts)
 
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.h"
@@ -31,3 +50,13 @@ file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
 )
 
 add_executable(theme-changer ${SRC_FILES})
+
+target_include_directories(theme-changer
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+target_link_libraries(theme-changer
+    PRIVATE
+        cxxopts::cxxopts
+)
